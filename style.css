@@ -1,0 +1,144 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #17251e, #344b36);
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+}
+
+header {
+    padding: 20px 15px;
+    background: #17251e;
+    border-bottom: 3px solid #c99a52;
+}
+
+header h1 {
+    color: #e6bd78;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #ddd;
+}
+
+main {
+    padding: 25px 15px;
+}
+
+h2 {
+    color: #f0d29a;
+    margin-bottom: 35px;
+}
+
+.zampena {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0px;
+}
+
+.fila {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.tubo {
+    width: 35px;
+    height: var(--altura, 40px);
+
+    background: linear-gradient(
+        90deg,
+        #89532f 0%,
+        #bd8950 15%,
+        #e7c58f 35%,
+        #f2d9aa 50%,
+        #d2a46a 75%,
+        #956039 100%
+    );
+
+    border: 2px solid #956039;
+    border-radius: 7px 7px 3px 3px;
+
+    color: #35200d;
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow:
+        inset 3px 0 5px rgba(255,255,255,0.35),
+        inset -4px 0 6px rgba(70,35,12,0.25),
+        2px 4px 7px rgba(0,0,0,0.3);
+}
+
+.tubo:active {
+    background: #f4d48f;
+}
+
+#mensaje {
+    margin-top: 30px;
+    color: #f0d29a;
+    font-size: 18px;
+}
+/* Apariencia de los orificios de los tubos */
+
+.tubo {
+    position: relative;
+    overflow: visible;
+}
+
+.tubo::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 1px;
+    width: calc(100% - 2px);
+    height: 18px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #17100b 0%,
+        #352116 38%,
+        #8b5936 55%,
+        #d6ae7d 75%,
+        #a66d43 100%
+    );
+
+    border: 2px solid #8b5936;
+    box-sizing: border-box;
+
+    transform: perspective(60px) rotateX(12deg);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Iluminación del orificio al tocar el tubo */
+.tubo:active::before {
+    background: radial-gradient(
+        ellipse at center,
+        #04026e 0%,
+        #d4340c 25%,
+        #1c12af 45%,
+        #d69b59 65%,
+        #0ae62e 100%
+    );
+
+    border-color: #ffe0a3;
+
+    box-shadow:
+        0 0 6px #ffd27a,
+        0 0 15px #ffbd55,
+        0 0 25px rgba(255, 210, 120, 0.9);
+
+    filter: brightness(1.4);
+}
+
